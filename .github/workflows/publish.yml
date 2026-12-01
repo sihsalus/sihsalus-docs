@@ -8,9 +8,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
-  packages: write
-  pages: write
 
 concurrency:
   group: documentation-publish
@@ -19,6 +16,9 @@ concurrency:
 jobs:
   build-pages:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -46,6 +46,9 @@ jobs:
   deploy-pages:
     needs: build-pages
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      pages: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -56,6 +59,9 @@ jobs:
 
   publish-container:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
